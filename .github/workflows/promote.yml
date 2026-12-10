@@ -3,20 +3,27 @@ name: Promote Agentic Digest Materials
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "incoming/raw.jsonl"
 
 permissions:
   contents: write
 
+concurrency:
+  group: agentic-digest-publisher
+  cancel-in-progress: false
+
 jobs:
   promote:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: true
 
       - name: Set up Python

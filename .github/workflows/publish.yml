@@ -16,12 +16,14 @@ concurrency:
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: true
 
       - name: Set up Python
@@ -29,11 +31,23 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Import research cards and reserve the next delivery
+        run: |
+          python cards.py
+          python publication.py reserve
+          git config user.name "agentic-digest-bot"
+          git config user.email "agentic-digest-bot@users.noreply.github.com"
+          git add data/articles.jsonl queue/ready.jsonl state
+          if ! git diff --cached --quiet; then
+            git commit -m "Import research cards and reserve delivery"
+            git push origin HEAD:main
+          fi
+
       - name: Publish to Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python publisher.py
+        run: python publication.py send
 
       - name: Commit publication state
         run: |
@@ -41,5 +55,7 @@ jobs:
           git config user.email "agentic-digest-bot@users.noreply.github.com"
 
           git add state/published.jsonl
-          git commit -m "Update publication state" || exit 0
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Update publication state"
+            git push origin HEAD:main
+          fi
