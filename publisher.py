@@ -86,7 +86,7 @@ def format_post(item: dict) -> str:
 
     insights = "\n\n".join(insight_blocks)
     scores = item.get("scores", {})
-    title = html.escape(str(item["title"]))
+    title = html.escape(str(item.get("headline_ru") or item["title"]))
     url = html.escape(str(item.get("url", "")).strip(), quote=True)
     title_section = f'<a href="{url}"><b>{title}</b></a>' if url else f"<b>{title}</b>"
 
