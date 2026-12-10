@@ -43,3 +43,20 @@ Each material contains:
 - scoring
 
 Schema: `schemas/article.schema.json`.
+
+## Research intake and preview
+
+The private research workflow delivers complete English-titled, Russian-language
+cards to `incoming/cards/<id>.json`. The publisher validates and imports these
+before each publication slot. An arXiv identifier or canonical source URL
+identifies the material across research runs. Eligible cards score at least
+10 across novelty, technical depth and practical value.
+
+Preview a directory of cards with `python cards.py --incoming DIR --preview OUT`.
+The command writes Telegram HTML and intake counts to OUT. It does not modify
+the archive, queue or publication state or contact Telegram.
+
+Each send is reserved in `state/attempts.jsonl` on main before calling Telegram.
+If a reservation has no matching publication receipt, check the channel before
+retrying. Record the observed message ID in `state/published.jsonl` if delivered,
+or remove the reservation only after confirming the post was never delivered.

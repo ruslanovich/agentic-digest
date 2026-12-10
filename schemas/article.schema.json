@@ -13,6 +13,7 @@
   "properties": {
     "id": {"type": "string"},
     "title": {"type": "string"},
+    "headline_ru": {"type": "string"},
     "url": {"type": "string"},
     "source": {"type": "string"},
     "author": {"type": "string"},
