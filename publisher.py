@@ -66,40 +66,22 @@ def format_post(item: dict) -> str:
         if (normalized := normalize_topic(str(topic)))
     )
 
-    insight_blocks = []
-    for insight in item.get("insights", []):
-        title = html.escape(str(insight.get("title", "")).strip())
-        explanation = html.escape(str(insight.get("explanation", "")).strip())
-        practical = str(insight.get("practical_implication", "")).strip()
-        practical = re.sub(r"^(?:(?:практический вывод|инженерный вывод|на практике)\s*:\s*)+",
-                           "", practical, flags=re.IGNORECASE)
-
-        parts = []
-        if title:
-            parts.append(f"<b>{title}</b>")
-        if explanation:
-            parts.append(explanation)
-        if practical:
-            parts.append(html.escape(practical[:1].upper() + practical[1:]))
-        if parts:
-            insight_blocks.append("\n".join(parts))
-
-    insights = "\n\n".join(insight_blocks)
-    scores = item.get("scores", {})
+    insights = item.get("insights") or []
+    lead = insights[0] if insights else {}
+    practical = str(lead.get("practical_implication", "")).strip()
+    practical = re.sub(r"^(?:(?:практический вывод|инженерный вывод|на практике|чем полезно)\s*:\s*)+",
+                       "", practical, flags=re.IGNORECASE)
+    evidence = html.escape(str(lead.get("explanation", "")).strip())
+    summary = html.escape(str(item.get("summary", "")).strip())
     title = html.escape(str(item.get("headline_ru") or item["title"]))
     url = html.escape(str(item.get("url", "")).strip(), quote=True)
     title_section = f'<a href="{url}"><b>{title}</b></a>' if url else f"<b>{title}</b>"
 
     sections = [
         title_section,
-        html.escape(str(item.get("summary", "")).strip()),
-        insights,
-        (
-            "<b>Оценка</b>\n"
-            f"Новизна {scores.get('novelty', '-')}/5\n"
-            f"Техническая глубина {scores.get('technical_depth', '-')}/5\n"
-            f"Практическая ценность {scores.get('practical_value', '-')}/5"
-        ),
+        f"<b>Что сделали</b>\n{summary}" if summary else "",
+        f"<b>Чем полезно</b>\n{html.escape(practical[:1].upper() + practical[1:])}" if practical else "",
+        evidence,
         topics,
         "@agenticdigest",
     ]
