@@ -54,7 +54,7 @@ def load_next_item():
 
 
 def normalize_topic(topic: str) -> str:
-    normalized = re.sub(r"[^0-9A-Za-zА-Яа-я_]+", "_", topic.strip())
+    normalized = re.sub(r"[^0-9A-Za-zА-Яа-яЁё_]+", "_", topic.strip())
     normalized = re.sub(r"_+", "_", normalized).strip("_")
     return normalized
 
@@ -70,7 +70,9 @@ def format_post(item: dict) -> str:
     for insight in item.get("insights", []):
         title = html.escape(str(insight.get("title", "")).strip())
         explanation = html.escape(str(insight.get("explanation", "")).strip())
-        practical = html.escape(str(insight.get("practical_implication", "")).strip())
+        practical = str(insight.get("practical_implication", "")).strip()
+        practical = re.sub(r"^(?:(?:практический вывод|инженерный вывод|на практике)\s*:\s*)+",
+                           "", practical, flags=re.IGNORECASE)
 
         parts = []
         if title:
@@ -78,7 +80,7 @@ def format_post(item: dict) -> str:
         if explanation:
             parts.append(explanation)
         if practical:
-            parts.append(f"Практический вывод: {practical}")
+            parts.append(html.escape(practical[:1].upper() + practical[1:]))
         if parts:
             insight_blocks.append("\n".join(parts))
 
@@ -91,12 +93,12 @@ def format_post(item: dict) -> str:
     sections = [
         title_section,
         html.escape(str(item.get("summary", "")).strip()),
-        f"<b>Инсайты</b>\n{insights}" if insights else "",
+        insights,
         (
-            "<b>Score</b>\n"
-            f"Novelty {scores.get('novelty', '-')}/5\n"
-            f"Technical depth {scores.get('technical_depth', '-')}/5\n"
-            f"Practical value {scores.get('practical_value', '-')}/5"
+            "<b>Оценка</b>\n"
+            f"Новизна {scores.get('novelty', '-')}/5\n"
+            f"Техническая глубина {scores.get('technical_depth', '-')}/5\n"
+            f"Практическая ценность {scores.get('practical_value', '-')}/5"
         ),
         topics,
         "@agenticdigest",
