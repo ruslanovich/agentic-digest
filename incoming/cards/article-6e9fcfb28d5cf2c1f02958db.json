@@ -1,0 +1,28 @@
+{
+  "title": "Designing AI agent memory: What agents decide and what you control",
+  "headline_ru": "В опытах Elastic поиск по памяти находил тему, но терял важное условие",
+  "source": "https://www.elastic.co/search-labs/blog/agent-memory-retrieval-lifecycle-design",
+  "author": "Сьюзан Чанг",
+  "published_date": "2026-12-16",
+  "topics": [
+    "Память агентов",
+    "Оценка качества"
+  ],
+  "tier": "recommended",
+  "summary": "Инженеры Elastic объединили в прототипе памяти поиск по словам и по смыслу. Они также предложили проверять весь путь факта: что сохранили, что нашли, какой текст передали модели и как она его использовала.",
+  "insights": [
+    {
+      "title": "Проверка пути факта помогает локализовать ошибку памяти",
+      "explanation": "В одном опыте поиск нашёл советы по приготовлению еды, но пропустил указание выделять пищевые ограничения. Предложенная схема проверки ещё не подтверждена сравнительными измерениями.",
+      "practical_implication": "Если агент поддержки забывает условие из прошлого разговора, проверьте эти этапы перед настройкой поиска. Так можно отличить потерю при сохранении от обрезки текста или неверного прочтения моделью."
+    }
+  ],
+  "scores": {
+    "novelty": 2,
+    "technical_depth": 3,
+    "practical_value": 4
+  },
+  "id": "article-6e9fcfb28d5cf2c1f02958db",
+  "url": "https://www.elastic.co/search-labs/blog/agent-memory-retrieval-lifecycle-design",
+  "added_date": "2026-12-18"
+}
