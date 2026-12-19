@@ -1,0 +1,29 @@
+{
+  "title": "1M sandboxes in under 28 seconds: Scaling Agent Substrate on GKE for RL",
+  "headline_ru": "Google испытала массовый запуск изолированных сред агентов поверх Kubernetes",
+  "source": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s",
+  "author": "Tomer Glottmann, Tinsley Shi",
+  "published_date": "2026-12-17",
+  "topics": [
+    "Инфраструктура агентов",
+    "Изолированные среды",
+    "Обучение с подкреплением"
+  ],
+  "tier": "recommended",
+  "summary": "В Agent Substrate на GKE добавили отдельный слой управления изолированными средами агентов: он размещает несколько сред на одной машине без создания отдельного объекта Kubernetes для каждой. Образы окружений загружаются частями по мере обращения к данным.",
+  "insights": [
+    {
+      "title": "Выбирать архитектуру запуска с учётом сохранения состояния",
+      "explanation": "Авторы отдельно испытали быстрый массовый запуск и работу с надёжным сохранением состояния. Рекорд из заголовка относится к первому режиму; второй проверяли на имитации многошагового обучения.",
+      "practical_implication": "Если при массовой проверке программирующих агентов запуск окружений задерживает работу, такую архитектуру стоит испытать на своих задачах. Она уменьшает нагрузку на управление Kubernetes и ожидание полной загрузки образов."
+    }
+  ],
+  "scores": {
+    "novelty": 3,
+    "technical_depth": 4,
+    "practical_value": 4
+  },
+  "id": "article-7e16046f4dcdcb4e6b06f957",
+  "url": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s",
+  "added_date": "2026-12-19"
+}

@@ -1,0 +1,28 @@
+{
+  "title": "MemDirector: Instance-Conditioned Policy Routing for Adaptive Long-Term Memory Management",
+  "headline_ru": "MemDirector: выбор правил памяти под задачу улучшил ответы агента",
+  "source": "[Статья на arXiv](https://arxiv.org/html/2612.29028v1)",
+  "author": "Yukai Wu, Yunpeng Huan, Shuai Zheng, Hongguang Zhu, Zhenfeng Zhu, Chuangchuang Tan, Yao Zhao, Kunlun He",
+  "published_date": "2026-12-17",
+  "topics": [
+    "Память агентов",
+    "Обучение агентов"
+  ],
+  "tier": "recommended",
+  "summary": "Авторы обучили MemDirector выбирать правила работы с памятью по образцам записей и будущих вопросов. Перед загрузкой памяти модель задаёт допустимые настройки записи, обработки противоречий, группировки по темам, поиска и подготовки ответа; общий механизм выполняет их без перестройки системы.",
+  "insights": [
+    {
+      "title": "Выбор правил памяти с учётом будущих вопросов",
+      "explanation": "На MemoryAgentBench фиксация правил записи или ответа ухудшала результат. Это подтверждает пользу выбора настроек в данном испытании, но не доказывает перенос на другие задачи.",
+      "practical_implication": "Если агент обрабатывает разные архивы с заранее известными типами вопросов, стоит испытать автоматический выбор настроек памяти. Это позволяет адаптировать обработку к задаче, сохраняя общий код выполнения."
+    }
+  ],
+  "scores": {
+    "novelty": 4,
+    "technical_depth": 4,
+    "practical_value": 4
+  },
+  "id": "arxiv-2612-29028",
+  "url": "https://arxiv.org/abs/2612.29028",
+  "added_date": "2026-12-19"
+}
