@@ -1,0 +1,29 @@
+{
+  "title": "CloudOpsBench: Evaluating AI Agents on Real-World Cloud Operations Tasks",
+  "headline_ru": "CloudOpsBench: агенты пропускают облачные ресурсы и не замечают этого при проверке",
+  "source": "[Статья на arXiv](https://arxiv.org/html/2612.35297v1)",
+  "author": "Quinn Burke, Antonio Mejia, Ang Chen, Deepak Bhaskaran, Yinfang Chen, Joey Dodds, Hui Guan, Xiaowei Li, Amber Liu, Xiang Liu, Jingjia Peng, Jayanth Srinivasa, Luyi Xing, Tianyin Xu, Daniel Yue Zhang",
+  "published_date": "2026-12-21",
+  "topics": [
+    "Оценка агентов",
+    "Облачная инфраструктура",
+    "Надёжность"
+  ],
+  "tier": "must_read",
+  "summary": "Создали CloudOpsBench — набор задач в программной имитации AWS, где агент сам ищет ресурсы, затронутые заявкой. Проверка оценивает конечное состояние среды, а отдельный разбор команд выявляет опасные действия, даже если задача выполнена.",
+  "insights": [
+    {
+      "title": "Проверка результата должна охватывать весь объём задачи",
+      "explanation": "В этих испытаниях агенты чаще ошибались в охвате задачи, чем демонстрировали нехватку знаний; итоговые проверки обычно повторяли тот же неполный поиск. Пользу обязательного обследования среды авторы пока не проверяли.",
+      "practical_implication": "Если агент удаляет ресурсы закрытого проекта, стоит испытать обязательный поиск по связанным сервисам и регионам перед завершением задачи. Это позволит проверять, не осталось ли забытых ресурсов за пределами первоначального поиска."
+    }
+  ],
+  "scores": {
+    "novelty": 4,
+    "technical_depth": 4,
+    "practical_value": 5
+  },
+  "id": "arxiv-2612-35297",
+  "url": "https://arxiv.org/abs/2612.35297",
+  "added_date": "2026-12-22"
+}
