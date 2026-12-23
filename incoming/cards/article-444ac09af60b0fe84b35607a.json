@@ -1,0 +1,29 @@
+{
+  "title": "Introducing SpecMem 1.0: Unified Pragmatic Memory Layer for Coding Agents",
+  "headline_ru": "SpecMem привязали к текущему коду и устранили случайность при равных оценках поиска",
+  "source": "https://www.super-agentic.ai/resources/super-posts/specmem-1-0-building-the-best-memory-for-coding-agents",
+  "author": "Superagentic AI",
+  "published_date": "2026-12-21",
+  "topics": [
+    "Память агентов",
+    "Агенты для программирования",
+    "Поиск"
+  ],
+  "tier": "recommended",
+  "summary": "Авторы перестроили SpecMem: сохранённые инструкции можно связать с файлами и функциями, чтобы скрывать их от агента при изменении опорного кода. При одинаковых оценках поиска порядок записей теперь определяется их источником и содержимым, а не случайными идентификаторами.",
+  "insights": [
+    {
+      "title": "Проверка актуальности памяти и воспроизводимый поиск",
+      "explanation": "В диагностике порядок стал воспроизводимым, но точность поиска не выросла. Испытание программирования не измеряло пользу проверки актуальности: использованная история не имела привязок к коду.",
+      "practical_implication": "Если агент переносит договорённости между ветками, привязывайте важные инструкции к реализации: устаревшее правило тогда можно исключить до передачи модели. После изменения кода новую инструкцию всё равно придётся сформулировать отдельно."
+    }
+  ],
+  "scores": {
+    "novelty": 3,
+    "technical_depth": 4,
+    "practical_value": 4
+  },
+  "id": "article-444ac09af60b0fe84b35607a",
+  "url": "https://www.super-agentic.ai/resources/super-posts/specmem-1-0-building-the-best-memory-for-coding-agents",
+  "added_date": "2026-12-23"
+}
