@@ -1,0 +1,28 @@
+{
+  "title": "Benchmarking SuperQode WorkBench Harness on Terminal Bench 2.1",
+  "headline_ru": "Смена системы управления агентом изменила результаты при той же модели",
+  "source": "https://super-agentic.ai/resources/super-posts/benchmarking-superqode-workbench-harness-on-terminal-bench-2-1",
+  "author": "Superagentic AI",
+  "published_date": "2026-12-22",
+  "topics": [
+    "Программирующие агенты",
+    "Оценка качества"
+  ],
+  "tier": "recommended",
+  "summary": "Авторы сравнили системы управления агентом на одинаковых задачах Terminal-Bench с одной моделью. Меняли слой, который задаёт инструкции, предоставляет инструменты и решает, когда завершать работу; результаты проверяли официальными программными тестами.",
+  "insights": [
+    {
+      "title": "Выбор системы управления с учётом времени выполнения",
+      "explanation": "В этом запуске WorkBench решил больше задач, но оказался самым медленным и уступил конкурентам на отдельных заданиях. Маленькая выборка без повторных попыток не позволяет установить общий рейтинг.",
+      "practical_implication": "Если агент не справляется с задачами в репозитории, перед заменой модели попробуйте другую систему управления на своих примерах. При жёстком сроке выполнения сравнивайте также время работы: выигрыш по решённым задачам может сопровождаться более долгим ожиданием."
+    }
+  ],
+  "scores": {
+    "novelty": 2,
+    "technical_depth": 3,
+    "practical_value": 4
+  },
+  "id": "article-061d13c8dd570b72b08b9ebd",
+  "url": "https://super-agentic.ai/resources/super-posts/benchmarking-superqode-workbench-harness-on-terminal-bench-2-1",
+  "added_date": "2026-12-26"
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Announcing Amazon Redshift Metadata Discovery: help AI agents find and query your data with AWS Context",
+  "headline_ru": "AWS показала, как определения показателей исправляют ответ агента",
+  "source": "[Блог AWS о данных](https://aws.amazon.com/blogs/big-data/announcing-amazon-redshift-metadata-discovery-help-ai-agents-find-and-query-your-data-with-aws-context/)",
+  "author": "Raghu Kuppala, Dmytro Bogatov, Kiran Chinta, Sandeep Adwankar, Ritesh Sinha, Abhishek Rai Sharma",
+  "published_date": "2026-12-23",
+  "topics": [
+    "Агенты",
+    "Работа с данными"
+  ],
+  "tier": "recommended",
+  "summary": "Авторы подключили описания таблиц Amazon Redshift к AWS Context и добавили в каталог определения показателей и правила запросов. Агент использует эти пояснения при составлении SQL, в том числе чтобы правильно вычислять проценты.",
+  "insights": [
+    {
+      "title": "Определения показателей помогают устранить неоднозначность запроса",
+      "explanation": "В примере из BIRD основной ответ изменился с 201 школы на правильную 1: агент перестал путать долю с процентом. Это демонстрация на отдельном вопросе, а не оценка общей точности.",
+      "practical_implication": "Если агент находит нужную таблицу, но ошибается в единицах измерения, попробуйте добавить формулу показателя в общий каталог. Это даёт агентам единое правило расчёта и позволяет проверить исправление на том же вопросе."
+    }
+  ],
+  "scores": {
+    "novelty": 3,
+    "technical_depth": 3,
+    "practical_value": 4
+  },
+  "id": "article-f1f46cef07a4b4b8cfb24a0d",
+  "url": "https://aws.amazon.com/blogs/big-data/announcing-amazon-redshift-metadata-discovery-help-ai-agents-find-and-query-your-data-with-aws-context",
+  "added_date": "2026-12-26"
+}
