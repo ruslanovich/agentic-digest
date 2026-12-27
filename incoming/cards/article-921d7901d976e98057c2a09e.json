@@ -1,0 +1,28 @@
+{
+  "title": "[Claude Code] Why I Cut My 30-Agent Harness Down to 4 as the Models Got Better",
+  "headline_ru": "В Claude Code убрали лишних агентов и вернули связанные этапы в основную сессию",
+  "source": "[BinaryLoader](https://blog.binaryloader.io/en/development/ai/agentic-coding-assistant/claude-code/claude-code-harness-restructuring/)",
+  "author": "binaryloader",
+  "published_date": "2026-12-26",
+  "topics": [
+    "Управление агентами",
+    "Работа с контекстом"
+  ],
+  "tier": "recommended",
+  "summary": "Автор вернул планирование, написание, редактирование и публикацию блога в основную сессию Claude Code, а отдельным агентам оставил исследование, проверку, перевод и иллюстрации. Пошаговые процедуры перенёс в инструкции, которые подключаются только для соответствующей задачи.",
+  "insights": [
+    {
+      "title": "Разделять работу по потребности в контексте",
+      "explanation": "В этой конфигурации основная сессия сохраняет обсуждение, а отдельный агент получает новую историю. Автор проверил работоспособность настроек, но не измерял, улучшилось ли качество после сокращения агентов.",
+      "practical_implication": "Если агент пишет документацию после обсуждения требований, попробуйте оставить написание и правки в той же сессии: так не придётся пересказывать принятые решения. Отдельного проверяющего можно сохранить для независимой оценки."
+    }
+  ],
+  "scores": {
+    "novelty": 3,
+    "technical_depth": 4,
+    "practical_value": 4
+  },
+  "id": "article-921d7901d976e98057c2a09e",
+  "url": "https://blog.binaryloader.io/en/development/ai/agentic-coding-assistant/claude-code/claude-code-harness-restructuring",
+  "added_date": "2026-12-27"
+}

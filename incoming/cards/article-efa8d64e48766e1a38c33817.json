@@ -1,0 +1,28 @@
+{
+  "title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+  "headline_ru": "AWS показала, как подключить внешние проверки безопасности к агентам через общий шлюз",
+  "source": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+  "author": "Дханил Парвани, Вина Васудеван, Винит Аншуман",
+  "published_date": "2026-12-23",
+  "topics": [
+    "Безопасность агентов",
+    "Развёртывание"
+  ],
+  "tier": "recommended",
+  "summary": "Авторы подключили сторонний сервис проверки содержимого к шлюзу Amazon Bedrock AgentCore. Сервис проверяет выбранные данные по правилам команды безопасности, а шлюз разрешает или запрещает запрос до передачи агенту.",
+  "insights": [
+    {
+      "title": "Общие проверки безопасности вне кода агентов",
+      "explanation": "Проверки вынесены из отдельных агентов в общий шлюз, но охватывают только проходящие через него запросы, указанные в правилах. При недоступности проверяющего сервиса такие запросы блокируются.",
+      "practical_implication": "Если несколько агентов должны соблюдать существующие правила безопасности, подключите их общий профиль на шлюзе. Перед включением блокировок проверьте решения в режиме записи журналов: это позволяет настроить профиль без остановки запросов."
+    }
+  ],
+  "scores": {
+    "novelty": 3,
+    "technical_depth": 4,
+    "practical_value": 4
+  },
+  "id": "article-efa8d64e48766e1a38c33817",
+  "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore",
+  "added_date": "2026-12-27"
+}
