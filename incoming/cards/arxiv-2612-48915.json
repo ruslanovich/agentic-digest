@@ -1,0 +1,29 @@
+{
+  "title": "EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses",
+  "headline_ru": "EviMap: история запусков помогает проверять исправления агента",
+  "source": "https://arxiv.org/abs/2612.48915",
+  "author": "Yan Zhan, Ziteng Feng, Yuxiang Xie, Zhenyu Cui, Mengkai Hou, Wanting Zhang, Tingyuan Zhu, Xin Wang, Yunze Song, Shaobo Liu, Zhijun Gao",
+  "published_date": "2026-12-30",
+  "topics": [
+    "Оценка агентов",
+    "Память агентов",
+    "Самоулучшение"
+  ],
+  "tier": "must_read",
+  "summary": "Создали EviMap — общую память результатов запусков для модели, которая меняет инструкции, инструменты и правила действий агента. Она использует историю успехов и ошибок, чтобы предлагать правки, отдельно оценивать общий выигрыш и подтверждать исправление конкретных сбоев.",
+  "insights": [
+    {
+      "title": "Успешный ответ после правки ещё не подтверждает исправление",
+      "explanation": "В проверках EviMap обошёл Meta-Harness на OfficeQA и BrowseComp-Plus, но на AppWorld результаты были близки. Повторные запуски показали, что исходная версия тоже решала часть якобы исправленных задач. [Статья](https://arxiv.org/html/2612.48915v1)",
+      "practical_implication": "Если агент после изменения поисковых инструкций наконец находит нужный документ, повторно проверьте и прежнюю версию, прежде чем записывать правку как удачную. Это помогает не строить следующие изменения на случайном успехе."
+    }
+  ],
+  "scores": {
+    "novelty": 4,
+    "technical_depth": 4,
+    "practical_value": 5
+  },
+  "id": "arxiv-2612-48915",
+  "url": "https://arxiv.org/abs/2612.48915",
+  "added_date": "2027-01-01"
+}
